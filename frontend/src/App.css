@@ -1,5 +1,14 @@
 :root {
   font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+
+  /* 🌸 Pastel Color Palette */
+  --bg-main: #f7f7fb;
+  --card-bg: #ffffff;
+  --primary: #a3bffa;        /* pastel blue */
+  --secondary: #fbcfe8;      /* pastel pink */
+  --accent: #c7d2fe;         /* lavender */
+  --text-main: #2d2d2d;
+  --border: #e4e4e7;
 }
 
 * {
@@ -8,16 +17,16 @@
 
 body {
   margin: 0;
-  background: #efefef;
-  color: #111111;
+  background: var(--bg-main);
+  color: var(--text-main);
 }
 
 .app-container {
   max-width: 850px;
   margin: 28px auto;
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e5e5;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
@@ -36,11 +45,12 @@ body {
 h1 {
   margin: 0 0 6px;
   font-size: 28px;
+  color: #5b6ee1;
 }
 
 .subtitle {
   margin: 0 0 16px;
-  color: #333333;
+  color: #6b7280;
 }
 
 .small-text {
@@ -65,66 +75,52 @@ input,
 textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
   border-radius: 10px;
   background: #ffffff;
-  color: #111111;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: #111111;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(163, 191, 250, 0.4);
 }
 
+/* 🌸 Buttons */
 button {
-  border: 1px solid #111111;
+  border: none;
   border-radius: 10px;
   padding: 10px 16px;
   cursor: pointer;
   color: #ffffff;
-  background: #111111;
+  background: var(--primary);
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.2px;
   transition: all 0.2s ease;
 }
 
 button:hover {
-  background: #222222;
+  background: #7c9cf5;
   transform: scale(1.05);
 }
 
 button:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 button:disabled {
-  opacity: 0.75;
+  opacity: 0.7;
   cursor: not-allowed;
-}
-
-.auth-switch-text {
-  margin: 0;
-  color: #333333;
 }
 
 .link-button {
   border: none;
   background: transparent;
-  color: #111111;
+  color: #5b6ee1;
   text-decoration: underline;
-  padding: 0;
-  margin: 0;
   font-size: 14px;
-}
-
-.link-button:hover,
-.link-button:active {
-  background: transparent;
-  transform: none;
 }
 
 .toolbar {
@@ -135,20 +131,18 @@ button:disabled {
 }
 
 .toolbar span {
-  color: #222222;
   font-size: 14px;
-  min-width: 70px;
 }
 
 .error-banner {
   margin: 0 0 14px;
   padding: 10px 12px;
   border-radius: 10px;
-  color: #111111;
-  background: #ececec;
-  border: 1px solid #e5e5e5;
+  background: #fde2e4;
+  border: 1px solid #fbcfe8;
 }
 
+/* 🌸 Notes Grid */
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -156,14 +150,13 @@ button:disabled {
 }
 
 .note-card {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
-  background: #ffffff;
+  background: #fefefe;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   transition: all 0.25s ease;
   animation: fadeIn 0.18s ease;
-  will-change: transform;
 }
 
 .note-card:hover {
@@ -174,62 +167,50 @@ button:disabled {
 .note-card h3 {
   margin: 0 0 6px;
   font-size: 18px;
+  color: #6366f1;
 }
 
 .note-card p {
   margin: 0 0 10px;
-  color: #222222;
-  white-space: pre-wrap;
+  color: #444;
   line-height: 1.6;
-  word-wrap: break-word;
 }
 
 .note-date {
-  display: inline-block;
-  margin-bottom: 8px;
   font-size: 12px;
-  color: #444444;
+  color: #888;
 }
 
+/* 🌸 Buttons inside cards */
 .actions {
   display: flex;
   gap: 10px;
-  margin-top: 4px;
-}
-
-.actions button {
-  min-width: 74px;
 }
 
 .actions .secondary {
-  background: #2b2b2b;
+  background: var(--secondary);
+  color: #333;
 }
 
 .actions .secondary:hover {
-  background: #3a3a3a;
+  background: #f9a8d4;
 }
 
 .actions .danger {
-  background: #111111;
+  background: #fecaca;
+  color: #7f1d1d;
 }
 
 .actions .danger:hover {
-  background: #2a2a2a;
+  background: #fca5a5;
 }
 
 .empty-state {
-  margin: 0;
-  padding: 16px;
   text-align: center;
-  color: #222222;
-  border: 1px dashed #cfcfcf;
+  padding: 16px;
+  border: 1px dashed var(--border);
   border-radius: 10px;
-}
-
-.edit-box {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  background: #fdf4ff;
 }
 
 @keyframes fadeIn {
@@ -251,7 +232,6 @@ button:disabled {
 
   .header-row {
     flex-direction: column;
-    align-items: stretch;
   }
 
   h1 {
@@ -260,6 +240,5 @@ button:disabled {
 
   .toolbar {
     flex-direction: column;
-    align-items: stretch;
   }
 }
